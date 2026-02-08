@@ -23,26 +23,20 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? 'bg-background/95 backdrop-blur-md border-b border-secondary/20'
-          : 'bg-transparent'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
+        ? 'bg-background/95 backdrop-blur-md border-b border-secondary/20'
+        : 'bg-transparent'
+        }`}
     >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a href="#home" className="flex items-center space-x-3 group">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-secondary/70 flex items-center justify-center">
-              <span className="font-serif text-secondary-foreground font-bold text-lg">S</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-xl text-gradient-gold font-semibold tracking-wide">
-                Sri Mirchi
-              </span>
-              <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                Export House
-              </span>
+          <a href="#home" className="flex items-center group">
+            <div className="h-16 md:h-20 w-auto overflow-visible flex items-center justify-start">
+              {/* Added -ml-4 to pull the logo to the left */}
+              <div className="-ml-6 h-16 md:h-20 w-auto overflow-visible flex items-center justify-start">
+                <img src="/rk-logo.png" alt="RK Exports" className="h-24 md:h-32 w-auto max-w-none object-contain mix-blend-screen" />
+              </div>
             </div>
           </a>
 
@@ -76,9 +70,8 @@ const Navigation = () => {
 
         {/* Mobile Menu */}
         <div
-          className={`md:hidden overflow-hidden transition-all duration-500 ${
-            isMobileMenuOpen ? 'max-h-96 opacity-100 mt-6' : 'max-h-0 opacity-0'
-          }`}
+          className={`md:hidden overflow-hidden transition-all duration-500 ${isMobileMenuOpen ? 'max-h-96 opacity-100 mt-6' : 'max-h-0 opacity-0'
+            }`}
         >
           <div className="flex flex-col space-y-4 pb-6">
             {navLinks.map((link) => (

@@ -26,17 +26,55 @@ const ContactSection = () => {
     {
       icon: MapPin,
       label: 'Visit Us',
-      value: 'Spice Trade Complex, Guntur - 522001, Andhra Pradesh, India',
+      content: (
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=D.NO.:105,BESIDE+KAMADHENU+COLD+STORAGE,+RAMALAYAM+STREET+ADARSH+NAGAR+ROAD,G.T.ROAD,GUNTUR-522005,A.P,INDIA"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group/link block bg-secondary/5 hover:bg-secondary/10 p-4 rounded-lg border border-secondary/10 hover:border-secondary/30 transition-all duration-300"
+        >
+          <p className="text-foreground font-medium mb-1">D.NO.: 105, Beside Kamadhenu Cold Storage</p>
+          <p className="text-muted-foreground group-hover/link:text-foreground transition-colors">Ramalayam Street, Adarsh Nagar Road</p>
+          <p className="text-muted-foreground group-hover/link:text-foreground transition-colors">G.T. Road, Guntur - 522005</p>
+          <p className="text-muted-foreground group-hover/link:text-foreground transition-colors">Andhra Pradesh, India</p>
+        </a>
+      ),
     },
     {
       icon: Phone,
       label: 'Call Us',
-      value: '+91 863 234 5678',
+      content: (
+        <div className="flex flex-col gap-3">
+          {[
+            { name: 'RK', number: '+91 7388988111', link: 'tel:+917388988111' },
+            { name: 'RK', number: '+91 9709703111', link: 'tel:+919709703111' },
+            { name: 'VVS', number: '+91 9346981653', link: 'tel:+919346981653' }
+          ].map((phone, idx) => (
+            <a
+              key={idx}
+              href={phone.link}
+              className="flex items-center justify-between bg-secondary/5 hover:bg-secondary/10 p-3 rounded-lg border border-secondary/10 hover:border-secondary/30 transition-all duration-300 group/phone"
+            >
+              <span className="text-muted-foreground group-hover/phone:text-secondary transition-colors text-sm font-medium tracking-wider">{phone.name}</span>
+              <span className="text-foreground font-medium">{phone.number}</span>
+            </a>
+          ))}
+        </div>
+      ),
     },
     {
       icon: Mail,
       label: 'Email Us',
-      value: 'exports@srimirchi.com',
+      content: (
+        <a
+          href="mailto:rkexportsgnt@gmail.com"
+          className="block bg-secondary/5 hover:bg-secondary/10 p-4 rounded-lg border border-secondary/10 hover:border-secondary/30 transition-all duration-300 group/email"
+        >
+          <span className="text-foreground font-medium group-hover/email:text-secondary transition-colors block text-center">
+            rkexportsgnt@gmail.com
+          </span>
+        </a>
+      ),
     },
   ];
 
@@ -56,9 +94,8 @@ const ContactSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* Left Column - Info */}
           <div
-            className={`transition-all duration-700 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
-            }`}
+            className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
+              }`}
           >
             <span className="text-secondary text-xs uppercase tracking-[0.4em] font-medium">
               Get In Touch
@@ -78,16 +115,18 @@ const ContactSection = () => {
               {contactInfo.map((item, index) => (
                 <div
                   key={index}
-                  className="flex items-start gap-4 group"
+                  className="flex flex-col gap-4"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-secondary/20 transition-colors">
-                    <item.icon className="w-5 h-5 text-secondary" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0 text-secondary">
+                      <item.icon size={20} />
+                    </div>
+                    <p className="text-sm text-muted-foreground uppercase tracking-widest font-medium">
                       {item.label}
                     </p>
-                    <p className="text-foreground">{item.value}</p>
+                  </div>
+                  <div className="pl-3 border-l-2 border-secondary/10 ml-5">
+                    {item.content}
                   </div>
                 </div>
               ))}
@@ -96,9 +135,8 @@ const ContactSection = () => {
 
           {/* Right Column - Form */}
           <div
-            className={`transition-all duration-700 delay-200 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
-            }`}
+            className={`transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
+              }`}
           >
             <div className="glass-card p-8 lg:p-10">
               <form className="space-y-6">

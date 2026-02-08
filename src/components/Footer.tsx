@@ -41,21 +41,13 @@ const Footer = () => {
         <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <div className="flex items-center space-x-3 mb-6">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-secondary/70 flex items-center justify-center">
-                <span className="font-serif text-secondary-foreground font-bold text-lg">S</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-serif text-xl text-gradient-gold font-semibold tracking-wide">
-                  Sri Mirchi
-                </span>
-                <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                  Export House
-                </span>
+            <div className="flex items-center mb-6">
+              <div className="h-24 w-auto flex items-center justify-start">
+                <img src="/rk-logo.png" alt="RK Exports" className="h-full w-auto object-contain mix-blend-screen" />
               </div>
             </div>
             <p className="text-muted-foreground leading-relaxed mb-6 max-w-sm">
-              For over three decades, Sri Mirchi has been the trusted partner for
+              For over three decades, RK Exports has been the trusted partner for
               premium Indian chillies, serving food manufacturers and spice traders
               across 50+ countries.
             </p>
@@ -128,7 +120,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="py-6 border-t border-border/30 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-muted-foreground text-sm">
-            © {currentYear} Sri Mirchi Export House. All rights reserved.
+            © {currentYear} RK Exports. All rights reserved.
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-muted-foreground hover:text-secondary transition-colors text-sm">
